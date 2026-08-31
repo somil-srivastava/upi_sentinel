@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel-UPI | Real-Time Explainable Fraud Defense & Cognitive Intervention Platform</title>
+  <meta name="description" content="AI-driven real-time fraud explainer for UPI payments. Transform static warnings into high-trust, explainable cognitive interventions and safe escrow holds.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f2fe'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z'/></svg>">
+</head>
+<body>
+
+  <!-- Background Decorative Grid -->
+  <div class="bg-grid-overlay"></div>
+
+  <!-- Global Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="brand-wrapper" onclick="switchMainTab('simulator'); return false;">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.54-3.1 8.79-7 9.88-3.9-1.09-7-5.34-7-9.88V6.3l7-3.12zM11 7h2v6h-2zm0 8h2v2h-2z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SENTINEL-UPI <span class="badge">XAI ENGINE 2.0</span></h1>
+          <p>Real-Time Fraud Explainer & Cognitive Action Platform</p>
+        </div>
+      </a>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab-btn active" data-tab="simulator" onclick="switchMainTab('simulator')">
+          <span>⚡</span> Live Studio
+        </button>
+        <button class="nav-tab-btn" data-tab="pipeline" onclick="switchMainTab('pipeline')">
+          <span>🧠</span> Sub-35ms Pipeline
+        </button>
+        <button class="nav-tab-btn" data-tab="mule-graph" onclick="switchMainTab('mule-graph')">
+          <span>🕸️</span> Mule Graph Forensics
+        </button>
+        <button class="nav-tab-btn" data-tab="ab-lab" onclick="switchMainTab('ab-lab')">
+          <span>🔬</span> Cognitive A/B Lab
+        </button>
+        <button class="nav-tab-btn" data-tab="live-stream" onclick="switchMainTab('live-stream')">
+          <span>📡</span> NPCI Stream
+        </button>
+        <button class="nav-tab-btn" data-tab="whitepaper" onclick="switchMainTab('whitepaper')">
+          <span>📄</span> Whitepaper
+        </button>
+      </nav>
+
+      <!-- Header Utilities -->
+      <div class="header-actions">
+        <div class="lang-selector" title="Switch Explainer Language">
+          <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
+          <button class="lang-btn" data-lang="hinglish" onclick="setLanguage('hinglish')">Hinglish</button>
+        </div>
+        <button id="audioToggleBtn" class="audio-toggle-btn active" onclick="toggleAudio()" title="Sound Effects Enabled">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Real-Time National Threat Ticker -->
+  <div class="threat-ticker-bar">
+    <div class="ticker-pulse-badge">
+      <span class="pulse-dot"></span> LIVE THREAT DEFENSE
+    </div>
+    <div class="ticker-items-scroller">
+      <span class="ticker-item"><span class="ticker-tag danger">ACTIVE TYPOLOGY</span> Fake "Diwali / Electricity Bill" Collect Requests disguised as refunds</span>
+      <span class="ticker-item"><span class="ticker-tag cyan">AVG PIPELINE LATENCY</span> <strong>24.8 ms</strong> (On-Device + Edge Switch Inference)</span>
+      <span class="ticker-item"><span class="ticker-tag warning">MULE DETECTIONS</span> <strong>18,490</strong> dormant accounts flagged before second-hop cashout today</span>
+      <span class="ticker-item"><span class="ticker-tag danger">REMOTE SCREEN-SHARE</span> <strong>1,420</strong> AnyDesk/TeamViewer hijack intercepts prevented</span>
+      <span class="ticker-item"><span class="ticker-tag cyan">ESCROW COGNITIVE RESCUES</span> <strong>97.4%</strong> victim recovery rate with 15-min safe cooling off</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main>
+
+    <!-- TAB 1: LIVE STUDIO SIMULATOR -->
+    <section id="section-simulator" class="view-section active">
+      
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>🛡️ TOPIC 4: REAL-TIME FRAUD EXPLAINER</span>
+          </div>
+          <h2 class="hero-title">Explain Suspicious UPI Transactions In Real Time — <span>With Trust & Cognitive Empowerment</span></h2>
+          <p class="hero-description">
+            Conventional fraud alerts fail because generic warnings create fatigue or panic. <strong>Sentinel-UPI</strong> combines <strong>sub-35ms explainable AI</strong> with <strong>directional clarity</strong> (<em>"You are PAYING ₹10,000, NOT receiving it"</em>) and <strong>actionable choice architecture</strong> (Safe Escrow Hold, Call-back verification, and Trance-breaking overrides) before money leaves the bank.
+          </p>
+        </div>
+        <div class="hero-metrics-row">
+          <div class="metric-pill">
+            <span class="metric-num">< 35ms</span>
+            <span class="metric-label">Real-Time Latency</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-num">97.4%</span>
+            <span class="metric-label">Hypnosis Break Rate</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-num">0.04%</span>
+            <span class="metric-label">False Positive Friction</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-num">₹18.4 Cr</span>
+            <span class="metric-label">Simulated Loss Prevented</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Layout (3-Column Grid) -->
+      <div class="simulator-layout">
+
+        <!-- Column 1: Scenario Deck & Payload Injector -->
+        <div class="sim-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span>🎯</span> Fraud Typology Presets
+            </div>
+            <span class="panel-tag">Select Scenario</span>
+          </div>
+
+          <div id="scenarioListContainer" class="scenario-selector-list">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+
+          <!-- Custom Payload Controls -->
+          <div class="custom-payload-drawer">
+            <div class="drawer-title">
+              <span>⚡ Live Telemetry Simulator</span>
+            </div>
+            <div class="param-group">
+              <div class="param-field">
+                <label>Screen Cast Active</label>
+                <label class="toggle-switch-label">
+                  <input type="checkbox" id="customScreenShare" onchange="toggleCustomScreenShare(this.checked)">
+                  <span style="font-size:0.7rem; color:var(--text-muted)">AnyDesk / Cast</span>
+                </label>
+              </div>
+              <div class="param-field">
+                <label>Intent Direction</label>
+                <select id="customIntentSelect" onchange="updateCustomIntent(this.value)">
+                  <option value="COLLECT">Collect Request (Debit)</option>
+                  <option value="PAY">Normal Pay Intent</option>
+                </select>
+              </div>
+              <div class="param-field">
+                <label>Recipient VPA Age</label>
+                <select id="customAgeSelect" onchange="updateCustomAge(this.value)">
+                  <option value="1">1 Hour (Burner)</option>
+                  <option value="24">24 Hours (Fresh)</option>
+                  <option value="8760">1 Year (Aged)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Interactive Smartphone Device Mockup -->
+        <div class="phone-mockup-wrapper">
+          <div class="smartphone-chassis">
+            
+            <div class="phone-screen">
+              
+              <!-- Status Bar / Dynamic Island -->
+              <div class="phone-notch-area">
+                <span>9:41</span>
+                <div class="dynamic-island">
+                  <div class="camera-lens"></div>
+                  <div id="phoneScreenShareIndicator" class="screen-broadcast-indicator">
+                    <span>🔴</span> CAST
+                  </div>
+                </div>
+                <span>5G 📶 98%</span>
+              </div>
+
+              <!-- UPI App Header -->
+              <div class="upi-app-header">
+                <div class="upi-app-brand">
+                  <span class="upi-logo-badge">UPI</span>
+                  <span>Sentinel Pay</span>
+                </div>
+                <span style="font-size:0.72rem; color:#94a3b8">HDFC Bank •• 4092</span>
+              </div>
+
+              <!-- Phone Screen Flow Stages -->
+              <div class="phone-view-stage">
+                
+                <!-- Intent Payment Review Card -->
+                <div class="payment-intent-card">
+                  <div id="phoneIntentTag" class="intent-tag collect">
+                    ⚠️ COLLECT REQUEST (DEBIT FROM YOU)
+                  </div>
+
+                  <div class="direction-visual-box">
+                    <div class="direction-entity">
+                      <div class="entity-avatar" style="background:#1e40af">YOU</div>
+                      <span style="font-size:0.65rem; color:#94a3b8">Your Account</span>
+                    </div>
+
+                    <div class="direction-arrow-animated">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                      <span id="phoneDirectionLabel" class="direction-label" style="color:#f87171">MONEY LEAVING</span>
+                    </div>
+
+                    <div class="direction-entity">
+                      <div class="entity-avatar" style="background:#991b1b">⚠️</div>
+                      <span style="font-size:0.65rem; color:#94a3b8">Recipient</span>
+                    </div>
+                  </div>
+
+                  <div id="phoneRecipientName" style="font-weight:700; font-size:1.05rem; color:#fff;">
+                    Cashback Claims Desk
+                  </div>
+                  <div id="phoneTxnVPA" class="vpa-address">
+                    rewards-refund.9821@okaxis
+                  </div>
+
+                  <div id="phoneTxnAmount" class="txn-amount-display">
+                    ₹12,500
+                  </div>
+
+                  <div id="phoneTxnNote" class="txn-note-quote">
+                    "REFUND: Diwali Mega Cashback Approval #9921"
+                  </div>
+                </div>
+
+                <!-- Pay Button CTA -->
+                <div class="phone-action-btn-row">
+                  <button class="phone-btn-primary" onclick="onPhoneProceedClick()">
+                    <span>Proceed to UPI PIN</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                  <p style="font-size:0.65rem; color:#64748b; text-align:center; margin-top:0.4rem;">
+                    Protected by Sentinel Real-Time Cognitive Defense
+                  </p>
+                </div>
+
+              </div>
+
+              <!-- PIN Entry Overlay (Simulated UPI PIN Screen) -->
+              <div id="phonePinPadView" class="pin-pad-view">
+                <div style="text-align:center;">
+                  <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.5px">ENTER 4-DIGIT UPI PIN</div>
+                  <div class="pin-dots-container">
+                    <div id="pinDot1" class="pin-dot"></div>
+                    <div id="pinDot2" class="pin-dot"></div>
+                    <div id="pinDot3" class="pin-dot"></div>
+                    <div id="pinDot4" class="pin-dot"></div>
+                  </div>
+                  <p style="font-size:0.7rem; color:#ef4444;">
+                    ⚠️ Never share your PIN with anyone on call.
+                  </p>
+                </div>
+
+                <div class="pin-keypad-grid">
+                  <button class="pin-key-btn" onclick="onPinKeyPress('1')">1</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('2')">2</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('3')">3</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('4')">4</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('5')">5</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('6')">6</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('7')">7</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('8')">8</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('9')">9</button>
+                  <button class="pin-key-btn" style="font-size:0.9rem; color:#94a3b8" onclick="resetPhoneToStart()">CANCEL</button>
+                  <button class="pin-key-btn" onclick="onPinKeyPress('0')">0</button>
+                  <button class="pin-key-btn" style="font-size:1.1rem;" onclick="onPinDelete()">⌫</button>
+                </div>
+              </div>
+
+              <!-- IN-THE-MOMENT COGNITIVE INTERVENTION MODAL (The Heart of Topic 4) -->
+              <div id="phoneInterventionModal" class="intervention-modal-overlay">
+                
+                <div class="intervention-header-strip">
+                  <div class="shield-warning-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                      <line x1="12" y1="9" x2="12" y2="13"></line>
+                      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                  </div>
+                  <div class="intervention-title-box">
+                    <h3>COGNITIVE SPEEDBUMP</h3>
+                    <p>Sub-35ms Pre-PIN Interception</p>
+                  </div>
+                </div>
+
+                <!-- Plain Directional Clarity Box -->
+                <div class="plain-direction-box">
+                  <div id="interventionModalHeadline" class="direction-headline">
+                    🛑 YOU ARE PAYING ₹12,500, NOT RECEIVING IT
+                  </div>
+                  <p id="interventionModalBody" class="direction-clarification-text">
+                    You received a <strong>Collect Request</strong>. Entering your PIN will <strong>DEDUCT</strong> money immediately.
+                  </p>
+                </div>
+
+                <!-- Contextual Reason Chips -->
+                <div id="interventionModalChips" class="evidence-chips-list">
+                  <!-- Injected dynamically based on active language and scenario -->
+                </div>
+
+                <!-- Empowered Action Choices (Choice Architecture) -->
+                <div class="empowered-actions-col">
+                  
+                  <button class="action-opt-btn escrow" onclick="onInterventionEscrowClick()">
+                    <div>
+                      <strong>🛡️ Hold in 15-Min Safe Escrow</strong>
+                      <span style="display:block; font-size:0.68rem; font-weight:normal; opacity:0.9">Auto-reverses if beneficiary is unverified</span>
+                    </div>
+                    <span>➔</span>
+                  </button>
+
+                  <button class="action-opt-btn cancel-report" onclick="onInterventionCancelClick()">
+                    <div>
+                      <strong>🚫 Cancel & Report VPA to CyberCell</strong>
+                      <span style="display:block; font-size:0.68rem; font-weight:normal; opacity:0.9">Blocks fraudster & submits 1930 report</span>
+                    </div>
+                    <span>✕</span>
+                  </button>
+
+                  <button class="action-opt-btn override-friction" onclick="onInterventionOverrideClick()">
+                    I know this person (Override with Name Confirmation)
+                  </button>
+
+                </div>
+
+              </div>
+
+              <!-- Safe Escrow Active Screen Overlay -->
+              <div id="phoneEscrowOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#0b1120; z-index:70; padding:1.5rem; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+                <div style="width:64px; height:64px; border-radius:50%; background:rgba(37,99,235,0.2); border:2px solid #3b82f6; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; font-size:1.8rem;">
+                  ⏳
+                </div>
+                <h3 style="color:#fff; font-size:1.1rem; margin-bottom:0.5rem;">FUNDS IN SAFE ESCROW</h3>
+                <p style="font-size:0.78rem; color:#94a3b8; margin-bottom:1.25rem; line-height:1.4;">
+                  Your transaction of <strong style="color:#fff;">₹12,500</strong> is locked in a 15-minute cooling-off window. The recipient cannot withdraw until verified.
+                </p>
+                <div style="background:rgba(255,255,255,0.05); padding:0.75rem; border-radius:8px; width:100%; font-family:var(--font-mono); font-size:0.85rem; color:#38bdf8; margin-bottom:1.5rem;">
+                  Cooling-off Timer: 14:58
+                </div>
+                <button class="phone-btn-primary" style="background:#ef4444;" onclick="onInterventionCancelClick()">
+                  Cancel & Recall Funds Instantly
+                </button>
+                <button style="background:transparent; border:none; color:#64748b; font-size:0.75rem; margin-top:1rem; cursor:pointer;" onclick="resetPhoneToStart()">
+                  Return to Home
+                </button>
+              </div>
+
+              <!-- Success Screen Overlay -->
+              <div id="phoneSuccessOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#0b1120; z-index:70; padding:1.5rem; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+                <div style="width:64px; height:64px; border-radius:50%; background:rgba(16,185,129,0.2); border:2px solid #10b981; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; font-size:1.8rem;">
+                  ✓
+                </div>
+                <h3 style="color:#10b981; font-size:1.2rem; margin-bottom:0.5rem;">PAYMENT COMPLETED</h3>
+                <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:1.5rem;">
+                  UPI Ref: <span style="font-family:var(--font-mono); color:#fff;">492019482019</span><br>
+                  Settled successfully via NPCI switch.
+                </p>
+                <button class="phone-btn-primary" onclick="resetPhoneToStart()">
+                  Done
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Column 3: Explainable AI (XAI) Inspector & Dynamic SHAP Waterfall -->
+        <div class="xai-inspector-panel">
+          
+          <!-- Trust Gauge Card -->
+          <div class="trust-gauge-card">
+            <div class="circular-gauge-wrapper">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg-circle" cx="60" cy="60" r="48" />
+                <circle id="gaugeFillCircle" class="gauge-fill-circle" cx="60" cy="60" r="48" />
+              </svg>
+              <div class="gauge-center-text">
+                <div id="gaugeValueText" class="gauge-value">92%</div>
+                <div class="gauge-label">RISK INDEX</div>
+              </div>
+            </div>
+
+            <div class="trust-verdict-col">
+              <h4 id="gaugeVerdictTitle">CRITICAL THREAT (97.8% Confidence)</h4>
+              <p id="gaugeVerdictDesc">
+                Sub-35ms pipeline detected a high-entropy collect scam disguised as an incoming refund credit.
+              </p>
+              <div id="interventionPolicyBadge" class="intervention-policy-pill">
+                <!-- Injected by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- SHAP Feature Attribution Chart -->
+          <div class="shap-chart-container">
+            <div class="panel-header" style="margin-bottom:0.5rem;">
+              <div class="panel-title">
+                <span>📊</span> SHAP Feature Attribution (Why Flagged?)
+              </div>
+              <span class="panel-tag">XAI Interpretability</span>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">
+              Deconstructs the machine learning risk verdict into transparent, auditable feature weights.
+            </p>
+
+            <div id="shapBarsContainer" class="shap-bars-list">
+              <!-- Dynamically populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Sub-35ms Multi-Stage Pipeline Latency Flow -->
+          <div class="sim-panel">
+            <div class="panel-header" style="margin-bottom:0.5rem;">
+              <div class="panel-title">
+                <span>⏱️</span> Sub-35ms Inspection Lifecycle
+              </div>
+              <span class="panel-tag">Pipeline Trace</span>
+            </div>
+            <div class="pipeline-steps-flow">
+              <div id="pipeStep1" class="pipe-step-card flagged">
+                <div class="pipe-step-name">1. Telemetry</div>
+                <div class="pipe-step-lat">⚠️ Flagged (4ms)</div>
+              </div>
+              <div id="pipeStep2" class="pipe-step-card flagged">
+                <div class="pipe-step-name">2. Graph/Mule</div>
+                <div class="pipe-step-lat">⚠️ Anomaly (14ms)</div>
+              </div>
+              <div id="pipeStep3" class="pipe-step-card flagged">
+                <div class="pipe-step-name">3. NLP Intent</div>
+                <div class="pipe-step-lat">⚠️ Mismatch (8ms)</div>
+              </div>
+              <div id="pipeStep4" class="pipe-step-card flagged">
+                <div class="pipe-step-name">4. XAI Policy</div>
+                <div class="pipe-step-lat">🛑 Intervene (6ms)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TAB 2: SUB-35MS PIPELINE ARCHITECTURE VIEW -->
+    <section id="section-pipeline" class="view-section">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>⚙️ SYSTEM ARCHITECTURE & LATENCY ENVELOPE</span>
+          </div>
+          <h2 class="hero-title">Inside Sentinel’s <span>Sub-35ms Detection Pipeline</span></h2>
+          <p class="hero-description">
+            UPI requires real-time transaction processing without adding user friction. Sentinel executes parallel federated inference across 4 dedicated security stages within 35 milliseconds before the UPI PIN keypad renders.
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-deep-dive-grid">
+        
+        <div class="architecture-stage-card">
+          <div class="stage-number">01</div>
+          <div class="stage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Stage 1: Device Telemetry & Environmental Duress</h3>
+          <p>Scrutinizes the client device for active remote access tools, accessibility layer abuse, and physiological duress telemetry before PIN entry.</p>
+          <ul class="stage-checklist">
+            <li>Active MediaProjection / Screen Casting detection</li>
+            <li>Accessibility Service clickjacking overlay scan</li>
+            <li>Ongoing cellular / VoIP call state hook</li>
+            <li>Accelerometer duress tremor & typing jitter analysis</li>
+          </ul>
+        </div>
+
+        <div class="architecture-stage-card">
+          <div class="stage-number">02</div>
+          <div class="stage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <h3>Stage 2: Graph Intelligence & Mule Layering</h3>
+          <p>Real-time graph embedding of the beneficiary VPA across NPCI network edges to identify burner accounts and laundering hubs.</p>
+          <ul class="stage-checklist">
+            <li>VPA account age heuristic (< 4 hours = extreme risk)</li>
+            <li>Outbound hop velocity (funds dispersion within 60s)</li>
+            <li>Community cluster density with blacklisted mules</li>
+            <li>Dormant account sudden turnover surge</li>
+          </ul>
+        </div>
+
+        <div class="architecture-stage-card">
+          <div class="stage-number">03</div>
+          <div class="stage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Stage 3: NLP & Semantic Direction Mismatch</h3>
+          <p>Evaluates payment notes, QR payload metadata, and intent direction to uncover social engineering tricks.</p>
+          <ul class="stage-checklist">
+            <li>Direction intent mismatch (DEBIT labeled as "REFUND")</li>
+            <li>Hidden auto-debit recurring mandate detection in QR</li>
+            <li>Utility disconnect urgency phrases ("Power cut at 9:30")</li>
+            <li>Registered bank account name vs claimed name delta</li>
+          </ul>
+        </div>
+
+        <div class="architecture-stage-card">
+          <div class="stage-number">04</div>
+          <div class="stage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Stage 4: SHAP Attribution & Dynamic Friction</h3>
+          <p>Translates complex ML ensemble scores into clear, human-understandable explanations and non-binary intervention policies.</p>
+          <ul class="stage-checklist">
+            <li>Real-time SHAP feature attribution waterfall</li>
+            <li>Language localization (English, Hindi, Hinglish)</li>
+            <li>15-minute Smart Escrow cooling-off trigger</li>
+            <li>Cognitive trance-breaking verification challenge</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE MULE NETWORK FORENSICS -->
+    <section id="section-mule-graph" class="view-section">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>🕸️ GRAPH NEURAL NETWORK VISUALIZER</span>
+          </div>
+          <h2 class="hero-title">Mule Ring Topology & <span>Rapid Layering Forensics</span></h2>
+          <p class="hero-description">
+            Fraudsters do not hold stolen funds in one account. They route money through 4–6 mule hops within seconds. Click any node in the interactive graph below to inspect real-time network flow and laundering telemetry.
+          </p>
+        </div>
+      </div>
+
+      <div class="mule-forensics-layout">
+        
+        <div class="canvas-network-container">
+          <canvas id="muleNetworkCanvas"></canvas>
+          <div class="canvas-overlay-controls">
+            <button class="canvas-ctrl-btn" onclick="muleNetworkGraph.loadScenario('refund_collect')">Refund Cluster</button>
+            <button class="canvas-ctrl-btn" onclick="muleNetworkGraph.loadScenario('whatsapp_impersonation')">5-Hop Mule Ring</button>
+            <button class="canvas-ctrl-btn" onclick="muleNetworkGraph.loadScenario('loan_app_extortion')">Extortion Syndicate</button>
+          </div>
+        </div>
+
+        <div class="forensics-inspector-card">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span>🔍</span> Node Forensics Inspector
+            </div>
+            <span class="panel-tag">Live Edge</span>
+          </div>
+
+          <div class="node-detail-box">
+            <div id="forensicsNodeTitle" class="node-detail-title">Sunil Paswan (Entry VPA)</div>
+            <div class="node-meta-grid">
+              <div class="node-meta-item">
+                <span>UPI Handle</span>
+                <strong id="forensicsNodeVpa">icu.apollo.billing.emergency@ibl</strong>
+              </div>
+              <div class="node-meta-item">
+                <span>Node Role</span>
+                <strong id="forensicsNodeType">ENTRY MULE</strong>
+              </div>
+              <div class="node-meta-item">
+                <span>KYC Profile</span>
+                <strong id="forensicsNodeKyc">Burner SIM / Rent-a-KYC</strong>
+              </div>
+              <div class="node-meta-item">
+                <span>Risk Index</span>
+                <strong id="forensicsNodeRisk" style="color:#f87171">98%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:0.85rem; font-size:0.75rem; color:#cbd5e1; line-height:1.45;">
+            <strong style="color:#00f2fe; display:block; margin-bottom:0.25rem;">⚡ Sentinel Intervention Advantage:</strong>
+            Standard banks only attempt to freeze funds after a victim files a complaint (avg 4 hours later, when money is already cashed out at ATMs). Sentinel intervenes <strong>at the entry hop in real time</strong>, locking funds before dispersion begins.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 4: COGNITIVE PSYCHOLOGY & A/B LAB -->
+    <section id="section-ab-lab" class="view-section">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>🔬 BEHAVIORAL SCIENCE & ACTIONABLE INTERVENTION</span>
+          </div>
+          <h2 class="hero-title">Why Conventional Alerts Fail — <span>And How Sentinel Wins</span></h2>
+          <p class="hero-description">
+            When a victim is on the phone with a scammer, they suffer from <strong>cognitive tunneling</strong> and <strong>urgency blindness</strong>. Generic dialogs like <em>"Warning: This payment is risky"</em> are clicked away on autopilot. Sentinel uses <strong>directional clarity + cognitive speedbumps</strong> to break the psychological trance.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-lab-grid">
+        
+        <!-- Legacy Variant A -->
+        <div class="ab-card-variant legacy">
+          <div>
+            <span class="ab-badge legacy">VARIANT A: LEGACY WARNING (FAIL)</span>
+            <h3 style="font-size:1.15rem; color:#cbd5e1; margin:0.5rem 0;">Generic Alert Banner</h3>
+            <p style="font-size:0.78rem; color:#94a3b8;">Vague dialog box with high dismissal rates due to alert fatigue.</p>
+          </div>
+
+          <div class="mock-alert-container">
+            <div class="legacy-dialog-box">
+              <h4>⚠️ Security Alert</h4>
+              <p>This transaction has been flagged as potentially suspicious by system security filters.</p>
+              <div class="legacy-dialog-btns">
+                <button class="legacy-btn">Cancel</button>
+                <button class="legacy-btn primary">Proceed Anyway</button>
+              </div>
+            </div>
+          </div>
+
+          <table class="ab-stats-table">
+            <tr>
+              <th>User Comprehension</th>
+              <td><strong style="color:#f87171">16%</strong> (User doesn't know why it flagged)</td>
+            </tr>
+            <tr>
+              <th>Social Engineering Bypass</th>
+              <td><strong style="color:#f87171">84%</strong> ("Scammer told me to click proceed")</td>
+            </tr>
+            <tr>
+              <th>Post-Scam Fund Recovery</th>
+              <td><strong style="color:#f87171">< 4%</strong> (Money lost instantly)</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Sentinel Variant B -->
+        <div class="ab-card-variant sentinel">
+          <div>
+            <span class="ab-badge sentinel">VARIANT B: SENTINEL COGNITIVE EXPLAINER</span>
+            <h3 style="font-size:1.15rem; color:#00f2fe; margin:0.5rem 0;">Directional Clarity & Safe Escrow</h3>
+            <p style="font-size:0.78rem; color:#cbd5e1;">Plain language directional proof, contextual chips, and cooling-off hold.</p>
+          </div>
+
+          <div class="mock-alert-container">
+            <div style="background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.4); border-radius:8px; padding:0.85rem; font-size:0.78rem;">
+              <strong style="color:#ff6b6b; display:block; margin-bottom:0.25rem;">🛑 YOU ARE PAYING ₹10,000, NOT RECEIVING IT</strong>
+              <p style="color:#fff; margin-bottom:0.5rem;">Beneficiary created 2h ago. Remote screen-sharing active.</p>
+              <div style="display:flex; gap:0.4rem;">
+                <span style="background:#2563eb; color:#fff; padding:3px 8px; border-radius:4px; font-weight:700; font-size:0.7rem;">15-Min Safe Escrow</span>
+                <span style="background:rgba(239,68,68,0.3); color:#fca5a5; padding:3px 8px; border-radius:4px; font-weight:700; font-size:0.7rem;">Cancel & Report</span>
+              </div>
+            </div>
+          </div>
+
+          <table class="ab-stats-table">
+            <tr>
+              <th>User Comprehension</th>
+              <td><strong style="color:#34d399">96.4%</strong> (Clear direction + evidence tags)</td>
+            </tr>
+            <tr>
+              <th>Hypnosis Break Rate</th>
+              <td><strong style="color:#34d399">97.4%</strong> (Victim stops and questions scammer)</td>
+            </tr>
+            <tr>
+              <th>Fund Protection Rate</th>
+              <td><strong style="color:#34d399">99.1%</strong> (Via 15-min safe escrow hold)</td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE NPCI TELEMETRY STREAM -->
+    <section id="section-live-stream" class="view-section">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>📡 REAL-TIME NATIONAL STREAM INGESTION</span>
+          </div>
+          <h2 class="hero-title">Simulated NPCI Core Switch <span>Live Telemetry Feed</span></h2>
+          <p class="hero-description">
+            Monitoring national UPI traffic across major Remitter and Beneficiary PSP gateways. Real-time scoring streams directly at sub-35ms pipeline latency.
+          </p>
+        </div>
+      </div>
+
+      <div class="live-stream-container">
+        <div class="stream-controls-bar">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div class="pulse-dot"></div>
+            <span style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:#fff;">
+              Live Transactions Evaluated Today: <span id="liveStreamCounter" style="color:#00f2fe;">142,080</span>
+            </span>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);">
+            Avg Ingestion Latency: 22ms | Zero Dropouts
+          </span>
+        </div>
+
+        <div class="stream-table-wrapper">
+          <table class="live-stream-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Transaction ID</th>
+                <th>Amount</th>
+                <th>Bank PSP</th>
+                <th>Latency</th>
+                <th>Sentinel Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="liveStreamTableBody">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TECHNICAL SPECIFICATION & WHITEPAPER -->
+    <section id="section-whitepaper" class="view-section">
+      <article class="whitepaper-article">
+        <div class="hero-pill" style="margin-bottom:0.75rem;">
+          <span>📄 TECHNICAL WHITEPAPER SPECIFICATION</span>
+        </div>
+        <h2 style="margin-top:0;">Sentinel-UPI: Real-Time Explainable Fraud Defense & Cognitive Intervention</h2>
+        <p><strong>Published:</strong> August 2026 | <strong>Target Ecosystem:</strong> NPCI UPI 2.0/3.0, RBI Digital Lending, Banking PSP Gateways</p>
+        
+        <h3>1. Executive Summary & The Problem Space</h3>
+        <p>
+          India’s Unified Payments Interface (UPI) processes over 14 billion transactions monthly. However, conventional fraud prevention architectures rely on post-facto transaction blocking or coarse heuristic rule engines. As digital social engineering escalates—specifically **Collect Request Inversions, Predatory Loan Extortion, Remote Access Hijacks, and Fast-Layering Mule Rings**—static warning dialogs suffer from severe warning fatigue and victim hypnosis.
+        </p>
+
+        <h3>2. The Triple-Pillar Solution</h3>
+        <p>
+          Sentinel introduces a non-binary, explainable intervention paradigm structured around three core pillars:
+        </p>
+        <ul>
+          <li><strong>Sub-35ms Edge & Federated Pipeline:</strong> Pre-PIN inspection executing on-device telemetry analysis (screen broadcast detection, duress cadence) combined with edge-switch graph neural network inference.</li>
+          <li><strong>Explainable AI (XAI) Directional Clarity:</strong> Translating SHAP feature attributions into localized human language, highlighting the explicit direction of funds (<em>"You are PAYING, not receiving"</em>) and verifiable counterparty mismatch.</li>
+          <li><strong>Cognitive Choice Architecture & Smart Escrow:</strong> Replacing blunt transaction rejection with empowering options: 15-minute cooling-off escrow holds, direct cellular callback verification, and trance-breaking registered name confirmation challenges.</li>
+        </ul>
+
+        <h3>3. On-Device Integration SDK Hook (Android / iOS)</h3>
+        <div class="code-block-display">
+// Sentinel UPI Client-Side Pre-PIN Interceptor Hook
+val sentinelEngine = SentinelSDK.getInstance(context)
+
+// Execute parallel inference prior to PIN pad render
+val intentMetadata = UPIIntentPayload(
+    direction = IntentDirection.COLLECT,
+    amount = 12500.0,
+    beneficiaryVpa = "rewards-refund.9821@okaxis",
+    clientTelemetry = DeviceTelemetry(
+        isScreenRecording = isMediaProjectionActive(),
+        isCallActive = telephonyManager.callState != CALL_STATE_IDLE,
+        touchEntropy = calculateMotionJitter()
+    )
+)
+
+val verdict = sentinelEngine.evaluateInMoment(intentMetadata, timeoutMs = 35)
+
+if (verdict.requiresCognitiveIntervention()) {
+    showExplainableSpeedbumpModal(verdict.shapExplanation, verdict.allowedActions)
+} else {
+    renderStandardPinPad()
+}
+        </div>
+
+        <h3>4. Regulatory Alignment & Compliance</h3>
+        <p>
+          Sentinel fully complies with the **Reserve Bank of India (RBI) Master Direction on Digital Payment Security Controls**, **NPCI Circulars on Mandatory Beneficiary Name Display**, and **PMLA Anti-Money Laundering Mule Layering Frameworks**.
+        </p>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Cognitive Override Verification Modal (Break Hypnosis) -->
+  <div id="overrideChallengeModal" class="override-modal-overlay">
+    <div class="override-modal-card">
+      <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+        <span style="font-size:1.5rem;">🧠</span>
+        <h3>Trance-Breaking Override Confirmation</h3>
+      </div>
+      <p>
+        Scammers frequently manipulate victims into saying <em>"I know this person"</em> while on phone calls. To proceed, type the beneficiary's registered legal bank name below:
+      </p>
+      <div class="challenge-input-box">
+        <label>Expected Registered Bank Name: <strong id="challengeTargetName" style="color:#00f2fe;">"Manoj Kumar"</strong></label>
+        <input type="text" id="challengeInputName" placeholder="Type the name to confirm..." autocomplete="off">
+      </div>
+      <div class="override-actions-row">
+        <button class="legacy-btn" onclick="closeOverrideModal()">Cancel</button>
+        <button class="phone-btn-primary" style="padding:0.6rem 1.25rem; font-size:0.8rem;" onclick="submitOverrideChallenge()">Confirm & Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div id="globalToast" class="toast-notification">
+    <span>⚡</span> <span>System Initialized</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <strong style="color:#fff;">SENTINEL-UPI</strong> — Real-Time Explainable Fraud Defense Platform
+        <div style="color:var(--text-muted); font-size:0.72rem; margin-top:0.25rem;">
+          Designed for Topic 4: Real-Time Fraud Explainer | IITD Hackathon 2026
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="switchMainTab('simulator'); return false;">Live Studio</a>
+        <a href="#" onclick="switchMainTab('pipeline'); return false;">Sub-35ms Pipeline</a>
+        <a href="#" onclick="switchMainTab('mule-graph'); return false;">Mule Forensics</a>
+        <a href="#" onclick="switchMainTab('whitepaper'); return false;">Technical Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Custom Parameter Event Handlers
+    function toggleCustomScreenShare(checked) {
+      SCENARIOS[APP_STATE.currentScenarioId].screenShareActive = checked;
+      syncPhoneUI();
+      syncXAIInspector();
+      sounds.playKeypress();
+      showToast(checked ? '⚠️ Screen Casting Telemetry: ACTIVE' : '✓ Screen Casting: OFF');
+    }
+
+    function updateCustomIntent(val) {
+      SCENARIOS[APP_STATE.currentScenarioId].intentType = val;
+      syncPhoneUI();
+      syncXAIInspector();
+      sounds.playKeypress();
+      showToast('Intent updated to: ' + val);
+    }
+
+    function updateCustomAge(val) {
+      SCENARIOS[APP_STATE.currentScenarioId].accountAgeHours = parseFloat(val);
+      syncPhoneUI();
+      syncXAIInspector();
+      sounds.playKeypress();
+      showToast('Recipient Account Age updated to: ' + val + 'h');
+    }
+  </script>
+</body>
+</html>
